@@ -24,7 +24,7 @@ const SITE = {
     tiktok: "https://www.tiktok.com/@obavintage",
     instagram: "https://instagram.com/obavintage",
     email: "vintagelobaloba@gmail.com",                       // to be updated
-    location: ""
+    location: "Ede, Osun State, Nigeria"
   },
 
   // Promotions. Shown only between start and end dates (YYYY-MM-DD).
@@ -37,6 +37,7 @@ const SITE = {
   // Each page has its own hero, bestsellers, new arrivals, collections, blog and contact.
   // comingSoon: true shows a "Coming soon" badge in the hero instead of the shop button.
   // image: a photo for the hero ("" for none). collections: groups shown on that page.
+  // about (optional): a short "About" block shown under the hero. Leave it out to hide it.
   categories: [
     {
       id: "clothing",
@@ -47,6 +48,10 @@ const SITE = {
         text: "Be the next fashion powerhouse.",
         image: "images/print-blue-feather.png",
         comingSoon: false
+      },
+      about: {
+        title: "About Fújà",
+        text: "Fújà is a Nigerian fashion brand based in Ede, Osun State. In Yorùbá, fújà means abundance, flamboyance and enjoyment, and that is how we do business. We bring Nigeria's fashion resources to market and keep our own gain small, so our customers can make big profits. We started as House of Roy Exquisite and Oba Vintage on TikTok, and we are now growing into a full fashion brand with clothing, shoes and accessories. We supply vintage print shirts and knit Greg shirts wholesale, in bundles. One bundle contains 10 units. Customers can collect in Ede or have orders delivered across Nigeria and many African countries. Start small, go big."
       },
       collections: [
         { name: "Fújà Vintage", description: "Bold prints that sell fast on every shelf." },
@@ -106,9 +111,9 @@ const SITE = {
   // Blog. Newest first. Separate paragraphs with a blank line (\n\n).
   blog: [
     {
-      title: "Welcome to Fújà",
+      title: "Welcome to Fújà: Wholesale Fashion from Ede, Osun State",
       date: "2026-12-17",
-      body: "Welcome to our online home. Here you will find new pieces, promotions and news from the studio.\n\nThis first post is a placeholder: replace the title and text in site-data.js with your own welcome note."
+      body: "Fújà is the new name for House of Roy Exquisite, the brand many of you know as Oba Vintage on TikTok. We are growing from a shirt seller into a full fashion brand, and this is where that journey is recorded.\n\nThe word fújà comes from Yorùbá and means abundance, flamboyance and enjoyment. Our motive is to tap into Nigeria's rich fashion resources and share the goodness around. That is why we keep our margins low and let our customers take the big profits. We want resellers, market traders and new entrepreneurs to start small and go big.\n\nToday we are wholesalers. Our vintage print shirts sell fast on every shelf, and our knit Greg shirts come in bright, easy colours. Orders come in bundles, and one bundle contains 10 units, which is the minimum order. Shoes and accessories are coming next.\n\nBuyers can reach us on WhatsApp, TikTok or Instagram. Customers close to Ede can collect their orders in person. Everyone else can have orders delivered across Nigeria and many African countries. Our products have already planted the Nigerian flag in Ghana, Sierra Leone, The Gambia and Cameroon, and we are working to reach more.\n\nWelcome to Fújà. Let's enjoy the abundance together."
     }
   ],
 
