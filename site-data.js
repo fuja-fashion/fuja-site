@@ -62,9 +62,9 @@ const SITE = {
     },
     {
       id: "shoes",
-      name: "Shoes",
+      name: "Footwear",
       hero: {
-        kicker: "Fújà Shoes",
+        kicker: "Fújà Footwear",
         title: "Footwear is on its way.",
         text: "We are building our shoe line. Check back soon.",
         image: "",
