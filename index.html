@@ -395,7 +395,7 @@
           <div class="footer-inner">
             <div class="footer-brand">
               <img id="footerLogo" src="${esc(SITE.logo || "")}" alt="" ${SITE.logo ? "" : "hidden"}>
-              <strong>${esc(SITE.brand)}</strong>
+              ${SITE.logo ? "" : `<strong>${esc(SITE.brand)}</strong>`}
             </div>
             <div class="socials">${socialLinks()}</div>
             <p class="copyright">&copy; ${now.getFullYear()} ${esc(SITE.business)}. All rights reserved.</p>
