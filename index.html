@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fújà</title>
-  <meta name="description" content="Fújà by Fújà Fashion Co. Clothing, shoes and accessories.">
+  <meta name="description" content="Fújà is a Nigerian wholesale fashion brand in Ede, Osun State. Vintage print shirts and knit Greg shirts in bundles of 10, delivered across Nigeria and Africa.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,6 +147,10 @@
       color: var(--navy); background: #F5E9BF; padding: 3px 10px; border-radius: 999px; font-weight: 600; align-self: flex-start;
     }
     .code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #F1ECE0; padding: 2px 8px; border-radius: 6px; }
+
+    /* ---------- about ---------- */
+    .about-text { max-width: 760px; font-size: 1.1rem; }
+    .about-text p { margin: 0 0 12px; }
 
     /* ---------- blog ---------- */
     .posts { display: grid; gap: 22px; max-width: 760px; }
@@ -337,6 +341,10 @@
           </div>
         </div>`;
 
+      const aboutBlock = cat.about
+        ? section("about", "Who we are", cat.about.title, `<div class="about-text">${paragraphs(cat.about.text)}</div>`)
+        : "";
+
       const promos = SITE.promotions.filter(p =>
         (!p.start || today >= p.start) && (!p.end || today <= p.end));
       const promoBlock = promos.length ? section("promotions", "Offers", "Current promotions",
@@ -404,6 +412,7 @@
 
       $("page").innerHTML =
         hero +
+        aboutBlock +
         promoBlock +
         section("bestsellers", "Customer favourites", "Bestsellers",
           productGrid(bests, soon ? soonMsg : "Our bestsellers will appear here.")) +
