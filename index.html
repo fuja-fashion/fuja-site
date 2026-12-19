@@ -57,6 +57,20 @@
       border-bottom: 2px solid transparent;
     }
     nav a:hover { color: var(--gold-soft); border-bottom-color: var(--gold); }
+    .dropdown { position: relative; }
+    .dd-btn {
+      background: none; border: 0; border-bottom: 2px solid transparent; color: inherit;
+      font: inherit; font-size: .95rem; font-weight: 500; padding: 4px 0; cursor: pointer;
+    }
+    .dd-btn:hover { color: var(--gold-soft); border-bottom-color: var(--gold); }
+    .dd-menu {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 30;
+      background: var(--navy-deep); border-radius: 12px; padding: 8px; min-width: 190px;
+      flex-direction: column; box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .dropdown:hover .dd-menu, .dropdown.open .dd-menu { display: flex; }
+    .dd-menu a { padding: 10px 14px; border-radius: 8px; border-bottom: 0; white-space: nowrap; }
+    .dd-menu a:hover { background: rgba(255,255,255,.08); }
     .menu-btn {
       display: none; align-items: center; gap: 8px;
       background: transparent; color: #fff; font: inherit; font-weight: 600; font-size: .95rem;
@@ -212,6 +226,17 @@
       nav a {
         font-size: 1.05rem; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.12);
       }
+      .dropdown { width: 100%; }
+      .dd-btn {
+        display: block; width: 100%; text-align: left; font-size: 1.05rem; padding: 14px 4px;
+        border-bottom: 1px solid rgba(255,255,255,.12);
+      }
+      .dropdown:hover .dd-menu { display: none; }
+      .dropdown.open .dd-menu { display: flex; }
+      .dd-menu {
+        position: static; background: transparent; box-shadow: none; padding: 0 0 0 14px;
+        min-width: 0; border-radius: 0;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -232,10 +257,16 @@
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
     <nav id="mainNav" aria-label="Main">
-      <a href="#clothing">Clothing</a>
-      <a href="#shoes">Shoes</a>
-      <a href="#accessories">Accessories</a>
+      <div class="dropdown" id="shopDropdown">
+        <button class="dd-btn" id="shopBtn" aria-expanded="false" aria-controls="shopMenu">Shop &#9662;</button>
+        <div class="dd-menu" id="shopMenu">
+          <a href="#clothing">Clothing</a>
+          <a href="#shoes">Footwear</a>
+          <a href="#accessories">Accessories</a>
+        </div>
+      </div>
       <a href="#blog">Blog</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -440,6 +471,21 @@
       }
     });
 
+    // ---------- Shop dropdown: open on tap, close when tapping elsewhere or choosing a page ----------
+    const shopDropdown = $("shopDropdown");
+    const shopBtn = $("shopBtn");
+    shopBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = shopDropdown.classList.toggle("open");
+      shopBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", e => {
+      if (!shopDropdown.contains(e.target) || e.target.tagName === "A") {
+        shopDropdown.classList.remove("open");
+        shopBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
     // ---------- navigation between pages and sections ----------
     function route() {
       const target = decodeURIComponent(location.hash.slice(1));
@@ -449,6 +495,8 @@
         return;
       }
       if (!currentCat) render(categoryIds[0]);
+      // The About block lives on the Clothing page, so bring the visitor there first
+      if (target === "about" && currentCat !== "clothing") render("clothing");
       const el = target && $(target);
       if (el) el.scrollIntoView({ behavior: "smooth" });
       else window.scrollTo({ top: 0 });
