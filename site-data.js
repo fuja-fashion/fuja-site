@@ -8,7 +8,7 @@
 
 const SITE = {
   // Names
-  business: "Fújà Fashion Co.",
+  business: "Fújà Fashion Co",
   brand: "Fújà",
 
   // Logo: replace logo.svg with your real logo (same file name), or change this path.
