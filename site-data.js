@@ -27,6 +27,12 @@ const SITE = {
     location: "Ede, Osun State, Nigeria"
   },
 
+  // About page: a short story shown on its own page, reached from the About menu link.
+  about: {
+        title: "About Fújà",
+        text: "Fújà is a Nigerian fashion brand based in Ede, Osun State. In Yorùbá, fújà means abundance, flamboyance and enjoyment, and that is how we do business. We bring Nigeria's fashion resources to market and keep our own gain small, so our customers can make big profits. We started as House of Roy Exquisite and Oba Vintage on TikTok, and we are now growing into a full fashion brand with clothing, shoes and accessories. We supply vintage print shirts and knit Greg shirts wholesale, in bundles. One bundle contains 10 units. Customers can collect in Ede or have orders delivered across Nigeria and many African countries. Start small, go big."
+  },
+
   // Promotions. Shown only between start and end dates (YYYY-MM-DD).
   // Leave start or end as "" for open-ended. The section hides when none are active.
   promotions: [
@@ -48,10 +54,6 @@ const SITE = {
         text: "Be the next fashion powerhouse.",
         image: "images/print-blue-feather.png",
         comingSoon: false
-      },
-      about: {
-        title: "About Fújà",
-        text: "Fújà is a Nigerian fashion brand based in Ede, Osun State. In Yorùbá, fújà means abundance, flamboyance and enjoyment, and that is how we do business. We bring Nigeria's fashion resources to market and keep our own gain small, so our customers can make big profits. We started as House of Roy Exquisite and Oba Vintage on TikTok, and we are now growing into a full fashion brand with clothing, shoes and accessories. We supply vintage print shirts and knit Greg shirts wholesale, in bundles. One bundle contains 10 units. Customers can collect in Ede or have orders delivered across Nigeria and many African countries. Start small, go big."
       },
       collections: [
         { name: "Fújà Vintage", description: "Bold prints that sell fast on every shelf." },

@@ -349,6 +349,37 @@
         ${body}
       </section>`;
 
+    // ---------- shared contact band and footer ----------
+    function contactBlock() {
+      return `
+        <section class="block" id="contact">
+          <div class="contact-band">
+            <h2>Talk to us</h2>
+            <p>Ask about wholesale pricing, availability or an order. Our WhatsApp inbox is the fastest way to reach us.</p>
+            ${hasWA ? `<a class="wa-btn" href="${esc(c.whatsappLink)}" target="_blank" rel="noopener">${ICONS.whatsapp}Chat on WhatsApp</a>` : ""}
+            <div class="socials" style="justify-content:center;margin-top:22px">${socialLinks()}</div>
+            <p class="email-line">
+              ${c.email ? `Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}
+              ${c.location ? `<br>${esc(c.location)}` : ""}
+            </p>
+          </div>
+        </section>`;
+    }
+
+    function footerBlock() {
+      return `
+        <footer>
+          <div class="footer-inner">
+            <div class="footer-brand">
+              <img id="footerLogo" src="${esc(SITE.logo || "")}" alt="" ${SITE.logo ? "" : "hidden"}>
+              ${SITE.logo ? "" : `<strong>${esc(SITE.brand)}</strong>`}
+            </div>
+            <div class="socials">${socialLinks()}</div>
+            <p class="copyright">&copy; ${now.getFullYear()} ${esc(SITE.business)}. All rights reserved.</p>
+          </div>
+        </footer>`;
+    }
+
     // ---------- one category home page ----------
     function render(catId) {
       const cat = SITE.categories.find(x => x.id === catId);
@@ -371,10 +402,6 @@
             ${h.image ? `<div class="hero-media"><img src="${esc(h.image)}" alt="${esc(h.title)}"></div>` : ""}
           </div>
         </div>`;
-
-      const aboutBlock = cat.about
-        ? section("about", "Who we are", cat.about.title, `<div class="about-text">${paragraphs(cat.about.text)}</div>`)
-        : "";
 
       const promos = SITE.promotions.filter(p =>
         (!p.start || today >= p.start) && (!p.end || today <= p.end));
@@ -415,35 +442,8 @@
             <h3>${esc(post.title)}</h3>${paragraphs(post.body)}</article>`;
         }).join("") : `<p class="empty">Posts are coming soon.</p>`}</div>`);
 
-      const contact = `
-        <section class="block" id="contact">
-          <div class="contact-band">
-            <h2>Talk to us</h2>
-            <p>Ask about wholesale pricing, availability or an order. Our WhatsApp inbox is the fastest way to reach us.</p>
-            ${hasWA ? `<a class="wa-btn" href="${esc(c.whatsappLink)}" target="_blank" rel="noopener">${ICONS.whatsapp}Chat on WhatsApp</a>` : ""}
-            <div class="socials" style="justify-content:center;margin-top:22px">${socialLinks()}</div>
-            <p class="email-line">
-              ${c.email ? `Email: <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}
-              ${c.location ? `<br>${esc(c.location)}` : ""}
-            </p>
-          </div>
-        </section>`;
-
-      const footer = `
-        <footer>
-          <div class="footer-inner">
-            <div class="footer-brand">
-              <img id="footerLogo" src="${esc(SITE.logo || "")}" alt="" ${SITE.logo ? "" : "hidden"}>
-              ${SITE.logo ? "" : `<strong>${esc(SITE.brand)}</strong>`}
-            </div>
-            <div class="socials">${socialLinks()}</div>
-            <p class="copyright">&copy; ${now.getFullYear()} ${esc(SITE.business)}. All rights reserved.</p>
-          </div>
-        </footer>`;
-
       $("page").innerHTML =
         hero +
-        aboutBlock +
         promoBlock +
         section("bestsellers", "Customer favourites", "Bestsellers",
           productGrid(bests, soon ? soonMsg : "Our bestsellers will appear here.")) +
@@ -452,8 +452,28 @@
         section("collections", "Shop by collection", "Collections", collections) +
         faq +
         blog +
-        contact +
-        footer;
+        contactBlock() +
+        footerBlock();
+    }
+
+    // ---------- About page: its own page, reached from the About menu link ----------
+    function renderAbout() {
+      const a = SITE.about || { title: "About", text: "" };
+      currentCat = "about";
+      $("page").innerHTML = `
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="hero-text">
+              <p class="eyebrow">Who we are</p>
+              <h1>${esc(a.title)}</h1>
+            </div>
+          </div>
+        </div>
+        <section class="block" id="about">
+          <div class="about-text">${paragraphs(a.text)}</div>
+        </section>
+        ${contactBlock()}
+        ${footerBlock()}`;
     }
 
     // ---------- mobile menu: open and close the dropdown ----------
@@ -489,14 +509,18 @@
     // ---------- navigation between pages and sections ----------
     function route() {
       const target = decodeURIComponent(location.hash.slice(1));
+      if (target === "about") {
+        if (currentCat !== "about") renderAbout();
+        window.scrollTo({ top: 0 });
+        return;
+      }
       if (categoryIds.includes(target)) {
         if (target !== currentCat) render(target);
         window.scrollTo({ top: 0 });
         return;
       }
-      if (!currentCat) render(categoryIds[0]);
-      // The About block lives on the Clothing page, so bring the visitor there first
-      if (target === "about" && currentCat !== "clothing") render("clothing");
+      // Section links (Blog, Contact) belong to the category pages, so go to Clothing first if needed
+      if (!currentCat || currentCat === "about") render(categoryIds[0]);
       const el = target && $(target);
       if (el) el.scrollIntoView({ behavior: "smooth" });
       else window.scrollTo({ top: 0 });
